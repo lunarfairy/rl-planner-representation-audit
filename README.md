@@ -8,9 +8,12 @@ Analysis, activation-matched surrogate modelling, figure generation, and numeric
 - `derived_data/`: JSON and CSV outputs produced by the full pipeline from the public OSF evaluation files (see `derived_data/README.md`).
 - `source_data/`: Source Data workbooks (`Fig1_source_data.xlsx`–`Fig5_source_data.xlsx`, `ExtendedDataFig1_source_data.xlsx`).
 
-## Environment
+## System requirements and installation
 
-Tested with Python 3.11. Install dependencies:
+- **Operating systems**: Tested on Linux (full analysis and surrogate training) and macOS (figure regeneration and verification).
+- **Software**: Python 3.11; pinned package versions are listed in `code/requirements.txt` (`numpy`, `pandas`, `scipy`, `scikit-learn`, `networkx`, `torch`, `joblib`, `matplotlib`).
+- **Hardware**: No non-standard hardware is required to regenerate figures or verify numbers. Re-running the full surrogate training pipeline benefits from a CUDA-capable GPU (CPU execution is supported but slower).
+- **Installation**: Typically completes in under 2 minutes on a standard desktop computer:
 
 ```bash
 pip install -r code/requirements.txt
@@ -18,13 +21,13 @@ pip install -r code/requirements.txt
 
 For regenerating figures only from the bundled `derived_data/`, `numpy`, `pandas`, and `matplotlib` suffice. `code/verify_numbers.py` uses the Python standard library only.
 
-## Reproducing figures from bundled derived data
+## Demo: reproducing figures and verifying numbers (< 5 s)
+
+To regenerate all manuscript and Extended Data figures (300 dpi PNG and vector PDF) from the bundled `derived_data/` (expected runtime < 5 seconds on a standard desktop):
 
 ```bash
 python3 code/figures.py derived_data figures_out
 ```
-
-This creates `figures_out/` and generates all manuscript and Extended Data figures (300 dpi PNG and vector PDF):
 
 | Figure | Script | Inputs in `derived_data/` | Outputs in `figures_out/` |
 |---|---|---|---|
@@ -35,13 +38,11 @@ This creates `figures_out/` and generates all manuscript and Extended Data figur
 | Fig. 5 | `code/figures.py` | `results_analysis.json`, `results_summaries.json`, `pair_recs.csv` | `fig5_clock.{png,pdf}` |
 | Extended Data Fig. 1 | `code/figures.py` | `results_analysis.json`, `pca_scores_codeA.csv`, `crosstemporal_auc.csv` | `edfig1_geometry.{png,pdf}` |
 
-## Verifying manuscript numbers
+To verify all 114 quoted manuscript values in context against `derived_data/` (< 1 second):
 
 ```bash
 python3 code/verify_numbers.py path/to/manuscript.md derived_data
 ```
-
-Checks 114 quoted values in context against `results_analysis.json`, `results_surrogate.json`, and `results_summaries.json`.
 
 ## Re-running the full pipeline from primary OSF data
 
@@ -57,7 +58,7 @@ From the directory containing the scripts and the three CSV files:
 
 ```bash
 bash run_pipeline.sh          # full run (~2.5 h on GPU; slower on CPU)
-bash run_pipeline.sh --quick  # smoke test (fewer bootstrap/refit draws, 1,500 surrogate steps, 1 restart)
+bash run_pipeline.sh --quick  # smoke test (~20 min on GPU; fewer bootstrap/refit draws, 1,500 steps, 1 restart)
 ```
 
 `run_pipeline.sh` executes `analysis.py`, nine leave-one-session-out surrogate cross-validations (`surrogate.py cv`), the final five-member surrogate ensembles and counterfactuals (`surrogate.py final`), and the unified sweep/counterfactual/support summaries (`summaries.py`). Random seeds are fixed throughout; GPU floating-point non-determinism can affect surrogate metrics in the third decimal place.
