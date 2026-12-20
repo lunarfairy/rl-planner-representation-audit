@@ -6,7 +6,7 @@ Analysis, activation-matched surrogate modelling, figure generation, and numeric
 
 - `code/`: core analysis, surrogate training, summary, plotting, and numerical verification scripts (`panel.py`, `gn.py`, `analysis.py`, `surrogate.py`, `summaries.py`, `figures.py`, `verify_numbers.py`, `run_pipeline.sh`, `requirements.txt`).
 - `derived_data/`: JSON and CSV outputs produced by the full pipeline from the public OSF evaluation files (see `derived_data/README.md`).
-- `source_data/`: Source Data workbooks (`Fig1_source_data.xlsx`–`Fig5_source_data.xlsx`, `ExtendedDataFig1_source_data.xlsx`).
+- `source_data/`: Source Data workbooks (`Fig1_source_data.xlsx`–`Fig5_source_data.xlsx`, corresponding to main Figs. 2–6, and `ExtendedDataFig1_source_data.xlsx`).
 
 ## System requirements and installation
 
@@ -23,19 +23,19 @@ For regenerating figures only from the bundled `derived_data/`, `numpy`, `pandas
 
 ## Demo: reproducing figures and verifying numbers (< 5 s)
 
-To regenerate all manuscript and Extended Data figures (300 dpi PNG and vector PDF) from the bundled `derived_data/` (expected runtime < 5 seconds on a standard desktop):
+To regenerate all data-driven manuscript figures (main Figs. 2–6; main Fig. 1 is the conceptual audit overview diagram) and Extended Data Fig. 1 (300 dpi PNG and vector PDF) from the bundled `derived_data/` (expected runtime < 5 seconds on a standard desktop):
 
 ```bash
 python3 code/figures.py derived_data figures_out
 ```
 
-| Figure | Script | Inputs in `derived_data/` | Outputs in `figures_out/` |
+| Manuscript figure | Script | Inputs in `derived_data/` | Outputs in `figures_out/` |
 |---|---|---|---|
-| Fig. 1 | `code/figures.py` | `results_analysis.json` | `fig1_temporal_audit.{png,pdf}` |
-| Fig. 2 | `code/figures.py` | `results_analysis.json`, `group_profile_corr.csv` | `fig2_two_codes.{png,pdf}` |
-| Fig. 3 | `code/figures.py` | `results_analysis.json`, `results_surrogate.json` | `fig3_surrogate.{png,pdf}` |
-| Fig. 4 | `code/figures.py` | `results_analysis.json`, `atlas.csv` | `fig4_knowledge.{png,pdf}` |
-| Fig. 5 | `code/figures.py` | `results_analysis.json`, `results_summaries.json`, `pair_recs.csv` | `fig5_clock.{png,pdf}` |
+| Fig. 2 | `code/figures.py` | `results_analysis.json` | `fig1_temporal_audit.{png,pdf}` |
+| Fig. 3 | `code/figures.py` | `results_analysis.json`, `group_profile_corr.csv` | `fig2_two_codes.{png,pdf}` |
+| Fig. 4 | `code/figures.py` | `results_analysis.json`, `results_surrogate.json` | `fig3_surrogate.{png,pdf}` |
+| Fig. 5 | `code/figures.py` | `results_analysis.json`, `atlas.csv` | `fig4_knowledge.{png,pdf}` |
+| Fig. 6 | `code/figures.py` | `results_analysis.json`, `results_summaries.json`, `pair_recs.csv` | `fig5_clock.{png,pdf}` |
 | Extended Data Fig. 1 | `code/figures.py` | `results_analysis.json`, `pca_scores_codeA.csv`, `crosstemporal_auc.csv` | `edfig1_geometry.{png,pdf}` |
 
 To verify all 114 quoted manuscript values in context against `derived_data/` (< 1 second):
